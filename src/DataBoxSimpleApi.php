@@ -312,6 +312,7 @@ class DataBoxSimpleApi
         $attachments = array_map(
             static function ($filePath) {
                 $file = new dmFile();
+                $file->setDmFileMetaType('enclosure');
                 $file->setDmMimeType(mime_content_type($filePath));
                 $file->setDmFileDescr(basename($filePath));
                 $file->setDmEncodedContent(file_get_contents($filePath));
@@ -403,6 +404,7 @@ class DataBoxSimpleApi
         $attachments = array_map(
             static function ($filePath) {
                 $file = new dmFile();
+                $file->setDmFileMetaType('enclosure');
                 $file->setDmMimeType(mime_content_type($filePath));
                 $file->setDmFileDescr(basename($filePath));
                 $file->setDmEncodedContent(file_get_contents($filePath));
@@ -429,9 +431,13 @@ class DataBoxSimpleApi
      * @return tMessageCreateOutput
      * @throws DataBoxException
      */
-    public function sendDataMessage(tMessageCreateInput $messageToSent)
+    public function sendDataMessage(tMessageCreateInput $messageToSent, bool $vodz = false)
     {
-        return $this->dataBox->DmOperationsWebService()->CreateMessage($messageToSent);
+        if ($vodz) {
+            return $this->dataBox->DmVoDZ()->CreateBigMessage($messageToSent);
+        } else {
+            return $this->dataBox->DmOperationsWebService()->CreateMessage($messageToSent);
+        }
     }
 
 

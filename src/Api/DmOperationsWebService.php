@@ -123,6 +123,15 @@ class DmOperationsWebService extends \SoapClient
     }
 
     /**
+     * @param tMessageCreateInput $parameter
+     * @return tMessageCreateOutput
+     */
+    public function CreateBigMessage(tMessageCreateInput $parameter)
+    {
+        return $this->__soapCall('CreateBigMessage', array($parameter));
+    }
+
+    /**
      * @param tIDMessInput $parameter
      * @return tMessDownOutput
      */
